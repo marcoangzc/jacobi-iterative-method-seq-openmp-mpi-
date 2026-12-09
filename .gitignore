@@ -8,3 +8,6 @@ runs_*/
 
 # Python
 __pycache__/
+*.exe
+*.obj
+*.ppm

@@ -32,6 +32,6 @@ Checked: for every N, seq, omp and mpi stop at the same iteration with the same 
 
 ## Added files (not part of the original repository)
 
-`cpds-heat.sln` and `heat-seq/`, `heat-omp/`, `heat-mpi/` (Visual Studio projects), `results/` (our measurements: median times, speedup, efficiency, GFLOP/s, charts and output images), `README.md`, `CHANGES.md`, `.gitignore`.
+`README.md`, `CHANGES.md`, `.gitignore`, `results/machine_info.txt` (the machine used for the measurements).
 
 Removed: Linux cluster scripts (`submit-*.sh`), Extrae tracing files and the CUDA folder, which are not used.

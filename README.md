@@ -4,16 +4,11 @@ Source: https://github.com/joaomlneto/cpds-heat (MIT License, see LICENSE)
 Only the changes listed in [CHANGES.md](CHANGES.md) were made, so that the code compiles with Visual Studio (MSVC) and a sequential baseline exists.
 
 ```
-cpds-heat-vs/
-├── cpds-heat.sln        打开这个文件就有 3 个 project
-├── seq/                 Sequential 版本 (heat-seq.c, solver-seq.c, misc.c, heat.h, test.dat)
-├── omp/                 OpenMP 版本     (heat-omp.c, solver-omp.c, misc.c, heat.h, test.dat)
-├── mpi/                 MPI 版本        (heat-mpi.c, solver-mpi.c, misc.c, heat.h, test.dat)
-├── heat-seq/            heat-seq.vcxproj  (不开 OpenMP)
-├── heat-omp/            heat-omp.vcxproj  (/openmp)
-├── heat-mpi/            heat-mpi.vcxproj  (MS-MPI include / lib / msmpi.lib)
-├── results/             我们这台机器跑出来的结果和图表（见下面）
-├── CHANGES.md           改了什么（报告里可以引用）
+├── seq/          Sequential 版本 (heat-seq.c, solver-seq.c, misc.c, heat.h, test.dat)
+├── omp/          OpenMP 版本     (heat-omp.c, solver-omp.c, misc.c, heat.h, test.dat)
+├── mpi/          MPI 版本        (heat-mpi.c, solver-mpi.c, misc.c, heat.h, test.dat)
+├── results/      machine_info.txt（测量用的电脑和软件版本）
+├── CHANGES.md    跟原 repo 比改了什么
 └── LICENSE
 ```
 
@@ -26,27 +21,15 @@ cpds-heat-vs/
 
 ## 2. Build
 
-1. 双击 `cpds-heat.sln` 打开
-2. 顶部工具栏选 **Release** 和 **x64**
-3. **Build → Build Solution**
-
-程序会在：
-
-| 版本 | exe |
-|---|---|
-| Sequential | `heat-seq\x64\Release\heat-seq.exe` |
-| OpenMP | `heat-omp\x64\Release\heat-omp.exe` |
-| MPI | `heat-mpi\x64\Release\heat-mpi.exe` |
-
-> project 用的是 VS 2026 的 toolset `v145`。如果你用 VS 2022，打开时 VS 会问要不要 retarget，选 OK（或在 Properties → General → Platform Toolset 改成 `v143`）。
-
-不用 VS 界面也可以，在 **Developer PowerShell for VS** 里：
+在 **Developer PowerShell for VS** 里，从 repo 根目录执行（Release 优化 `/O2`）：
 
 ```
-msbuild cpds-heat.sln /p:Configuration=Release /p:Platform=x64
+cl /O2 /Fe:heat-seq.exe seq\heat-seq.c seq\solver-seq.c seq\misc.c
+cl /O2 /openmp /Fe:heat-omp.exe omp\heat-omp.c omp\solver-omp.c omp\misc.c
+cl /O2 /Fe:heat-mpi.exe /I"$env:MSMPI_INC" /I"$env:MSMPI_INC\x64" mpi\heat-mpi.c mpi\solver-mpi.c mpi\misc.c /link /LIBPATH:"$env:MSMPI_LIB64" msmpi.lib
 ```
 
-### project 设置（如果要自己重新建 project）
+也可以在 Visual Studio 里给每个版本建一个 Console App project（Release、x64），把对应文件夹的 `.c` / `.h` 加进去：
 
 | project | 设置 |
 |---|---|
@@ -56,12 +39,12 @@ msbuild cpds-heat.sln /p:Configuration=Release /p:Platform=x64
 
 ## 3. 快速测试
 
-在 `cpds-heat-vs` 文件夹打开 PowerShell：
+在 repo 根目录打开 PowerShell：
 
 ```
-.\heat-seq\x64\Release\heat-seq.exe .\seq\test.dat
-$env:OMP_NUM_THREADS=4; .\heat-omp\x64\Release\heat-omp.exe .\omp\test.dat
-mpiexec -n 4 .\heat-mpi\x64\Release\heat-mpi.exe .\mpi\test.dat
+.\heat-seq.exe .\seq\test.dat
+$env:OMP_NUM_THREADS=4; .\heat-omp.exe .\omp\test.dat
+mpiexec -n 4 .\heat-mpi.exe .\mpi\test.dat
 ```
 
 三个都应该是 `Convergence to residual=0.000050: 15901 iterations`。
@@ -72,19 +55,9 @@ mpiexec -n 4 .\heat-mpi\x64\Release\heat-mpi.exe .\mpi\test.dat
 这些 run 是用一个 PowerShell 脚本自动执行和记录的（脚本没有放进这个 repo）。
 OpenMP 用 `OMP_NUM_THREADS=p`，MPI 用 `mpiexec -n p`。测量时笔电插电、关掉其他程序。
 
-## 5. results 文件夹
+## 5. 结果
 
-| 文件 | 内容 |
-|---|---|
-| `machine_info.txt` | CPU、core 数、thread 数、RAM、GPU、OS、compiler、MPI 版本 |
-| `speedup_vs_seq.csv` | 3 次 run 的 median 时间；speedup / efficiency 都是对 sequential 算的；`gflops_*` 栏是 GFLOP/s（每格 7 flops） |
-| `charts/fig1_time` | 执行时间 vs p，每个 N 一格，虚线是 sequential 时间 |
-| `charts/fig2_speedup` | Speedup（T_seq / T_p）vs p，点线是 ideal |
-| `charts/fig3_efficiency` | Efficiency（speedup / p）vs p |
-| `charts/fig4_seq_time` | Sequential 时间 vs N |
-| `images/heat_N<N>.png` | 温度图（Visual Output） |
-
-每张图都有 `.png` 和 `.svg`（向量图）。
+测量用的电脑和软件版本在 `results/machine_info.txt`。完整的表格和图表在报告里。
 
 ### 说明
 
