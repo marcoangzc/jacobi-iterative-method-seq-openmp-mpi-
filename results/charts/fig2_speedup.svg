@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="682" viewBox="0 0 960 682" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+<rect width="960" height="682" fill="#ffffff"/>
+<text x="20.0" y="30.0" font-size="18" fill="#191919" text-anchor="start" font-weight="600" dominant-baseline="auto">Speedup over the sequential version</text>
+<text x="20.0" y="52.0" font-size="12.5" fill="#666666" text-anchor="start" font-weight="normal" dominant-baseline="auto">Speedup = T_seq / T_p (medians), where T_seq is the sequential program, not the parallel program with p = 1.</text>
+<line x1="20" y1="76" x2="46" y2="76" stroke="#257de0" stroke-width="2"/>
+<circle cx="33.0" cy="76.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="52.0" y="76.0" font-size="13" fill="#191919" text-anchor="start" font-weight="normal" dominant-baseline="middle">OpenMP</text>
+<line x1="127.19999999999999" y1="76" x2="153.2" y2="76" stroke="#f47230" stroke-width="2"/>
+<rect x="135.7" y="71.5" width="9" height="9" rx="1.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="159.2" y="76.0" font-size="13" fill="#191919" text-anchor="start" font-weight="normal" dominant-baseline="middle">MPI</text>
+<line x1="209.79999999999998" y1="76" x2="235.79999999999998" y2="76" stroke="#8a8a8a" stroke-width="2" stroke-dasharray="2 4"/>
+<text x="241.8" y="76.0" font-size="13" fill="#191919" text-anchor="start" font-weight="normal" dominant-baseline="middle">Ideal (= p)</text>
+<text x="62.0" y="108.0" font-size="14" fill="#191919" text-anchor="start" font-weight="600" dominant-baseline="auto">N = 256</text>
+<line x1="62" y1="342.0" x2="410" y2="342.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="54.0" y="342.0" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal" dominant-baseline="middle">0</text>
+<line x1="62" y1="287.0" x2="410" y2="287.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="54.0" y="287.0" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal" dominant-baseline="middle">2</text>
+<line x1="62" y1="232.0" x2="410" y2="232.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="54.0" y="232.0" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal" dominant-baseline="middle">4</text>
+<line x1="62" y1="177.0" x2="410" y2="177.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="54.0" y="177.0" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal" dominant-baseline="middle">6</text>
+<line x1="62" y1="122.0" x2="410" y2="122.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="54.0" y="122.0" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal" dominant-baseline="middle">8</text>
+<line x1="62.0" y1="342" x2="62.0" y2="346" stroke="#b3b3b3"/>
+<text x="62.0" y="360.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal" dominant-baseline="auto">1</text>
+<line x1="149.0" y1="342" x2="149.0" y2="346" stroke="#b3b3b3"/>
+<text x="149.0" y="360.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal" dominant-baseline="auto">2</text>
+<line x1="236.0" y1="342" x2="236.0" y2="346" stroke="#b3b3b3"/>
+<text x="236.0" y="360.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal" dominant-baseline="auto">4</text>
+<line x1="323.0" y1="342" x2="323.0" y2="346" stroke="#b3b3b3"/>
+<text x="323.0" y="360.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal" dominant-baseline="auto">8</text>
+<line x1="410.0" y1="342" x2="410.0" y2="346" stroke="#b3b3b3"/>
+<text x="410.0" y="360.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal" dominant-baseline="auto">16</text>
+<text x="236.0" y="377.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal" dominant-baseline="auto">p (threads / processes)</text>
+<text transform="translate(22,232.0) rotate(-90)" font-size="11.5" fill="#666666" text-anchor="middle">speedup</text>
+<path d="M62.0,314.5 L149.0,287.0 L236.0,232.0 L323.0,122.0" fill="none" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="2 4"/>
+<text x="331.0" y="124.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" dominant-baseline="hanging">ideal</text>
+<path d="M62.0,325.8 L149.0,313.0 L236.0,278.0 L323.0,268.4 L410.0,227.8" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="62.0" cy="325.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="149.0" cy="313.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="236.0" cy="278.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="323.0" cy="268.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="410.0" cy="227.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<path d="M62.0,311.5 L149.0,303.0 L236.0,277.3 L323.0,235.3 L410.0,290.5" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round"/>
+<rect x="57.5" y="307.0" width="9" height="9" rx="1.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<rect x="144.5" y="298.5" width="9" height="9" rx="1.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<rect x="231.5" y="272.8" width="9" height="9" rx="1.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<rect x="318.5" y="230.8" width="9" height="9" rx="1.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<rect x="405.5" y="286.0" width="9" height="9" rx="1.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="420.0" y="227.8" font-size="12" fill="#191919" text-anchor="start" font-weight="normal" dominant-baseline="middle">OpenMP</text>
+<text x="420.0" y="290.5" font-size="12" fill="#191919" text-anchor="start" font-weight="normal" dominant-baseline="middle">MPI</text>
+<text x="532.0" y="108.0" font-size="14" fill="#191919" text-anchor="start" font-weight="600" dominant-baseline="auto">N = 512</text>
+<line x1="532" y1="342.0" x2="880" y2="342.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="524.0" y="342.0" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal" dominant-baseline="middle">0</text>
+<line x1="532" y1="287.0" x2="880" y2="287.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="524.0" y="287.0" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal" dominant-baseline="middle">2</text>
+<line x1="532" y1="232.0" x2="880" y2="232.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="524.0" y="232.0" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal" dominant-baseline="middle">4</text>
+<line x1="532" y1="177.0" x2="880" y2="177.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="524.0" y="177.0" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal" dominant-baseline="middle">6</text>
+<line x1="532" y1="122.0" x2="880" y2="122.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="524.0" y="122.0" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal" dominant-baseline="middle">8</text>
+<line x1="532.0" y1="342" x2="532.0" y2="346" stroke="#b3b3b3"/>
+<text x="532.0" y="360.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal" dominant-baseline="auto">1</text>
+<line x1="619.0" y1="342" x2="619.0" y2="346" stroke="#b3b3b3"/>
+<text x="619.0" y="360.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal" dominant-baseline="auto">2</text>
+<line x1="706.0" y1="342" x2="706.0" y2="346" stroke="#b3b3b3"/>
+<text x="706.0" y="360.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal" dominant-baseline="auto">4</text>
+<line x1="793.0" y1="342" x2="793.0" y2="346" stroke="#b3b3b3"/>
+<text x="793.0" y="360.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal" dominant-baseline="auto">8</text>
+<line x1="880.0" y1="342" x2="880.0" y2="346" stroke="#b3b3b3"/>
+<text x="880.0" y="360.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal" dominant-baseline="auto">16</text>
+<text x="706.0" y="377.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal" dominant-baseline="auto">p (threads / processes)</text>
+<text transform="translate(492,232.0) rotate(-90)" font-size="11.5" fill="#666666" text-anchor="middle">speedup</text>
+<path d="M532.0,314.5 L619.0,287.0 L706.0,232.0 L793.0,122.0" fill="none" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="2 4"/>
+<text x="801.0" y="124.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" dominant-baseline="hanging">ideal</text>
+<path d="M532.0,325.3 L619.0,316.3 L706.0,298.9 L793.0,197.5 L880.0,168.3" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="532.0" cy="325.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="619.0" cy="316.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="706.0" cy="298.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="793.0" cy="197.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="880.0" cy="168.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<path d="M532.0,309.8 L619.0,296.8 L706.0,272.2 L793.0,221.4 L880.0,186.0" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round"/>
+<rect x="527.5" y="305.3" width="9" height="9" rx="1.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<rect x="614.5" y="292.3" width="9" height="9" rx="1.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<rect x="701.5" y="267.7" width="9" height="9" rx="1.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<rect x="788.5" y="216.9" width="9" height="9" rx="1.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<rect x="875.5" y="181.5" width="9" height="9" rx="1.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="890.0" y="168.3" font-size="12" fill="#191919" text-anchor="start" font-weight="normal" dominant-baseline="middle">OpenMP</text>
+<text x="890.0" y="186.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal" dominant-baseline="middle">MPI</text>
+<text x="62.0" y="398.0" font-size="14" fill="#191919" text-anchor="start" font-weight="600" dominant-baseline="auto">N = 1024</text>
+<line x1="62" y1="632.0" x2="410" y2="632.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="54.0" y="632.0" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal" dominant-baseline="middle">0</text>
+<line x1="62" y1="577.0" x2="410" y2="577.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="54.0" y="577.0" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal" dominant-baseline="middle">2</text>
+<line x1="62" y1="522.0" x2="410" y2="522.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="54.0" y="522.0" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal" dominant-baseline="middle">4</text>
+<line x1="62" y1="467.0" x2="410" y2="467.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="54.0" y="467.0" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal" dominant-baseline="middle">6</text>
+<line x1="62" y1="412.0" x2="410" y2="412.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="54.0" y="412.0" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal" dominant-baseline="middle">8</text>
+<line x1="62.0" y1="632" x2="62.0" y2="636" stroke="#b3b3b3"/>
+<text x="62.0" y="650.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal" dominant-baseline="auto">1</text>
+<line x1="149.0" y1="632" x2="149.0" y2="636" stroke="#b3b3b3"/>
+<text x="149.0" y="650.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal" dominant-baseline="auto">2</text>
+<line x1="236.0" y1="632" x2="236.0" y2="636" stroke="#b3b3b3"/>
+<text x="236.0" y="650.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal" dominant-baseline="auto">4</text>
+<line x1="323.0" y1="632" x2="323.0" y2="636" stroke="#b3b3b3"/>
+<text x="323.0" y="650.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal" dominant-baseline="auto">8</text>
+<line x1="410.0" y1="632" x2="410.0" y2="636" stroke="#b3b3b3"/>
+<text x="410.0" y="650.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal" dominant-baseline="auto">16</text>
+<text x="236.0" y="667.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal" dominant-baseline="auto">p (threads / processes)</text>
+<text transform="translate(22,522.0) rotate(-90)" font-size="11.5" fill="#666666" text-anchor="middle">speedup</text>
+<path d="M62.0,604.5 L149.0,577.0 L236.0,522.0 L323.0,412.0" fill="none" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="2 4"/>
+<text x="331.0" y="414.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" dominant-baseline="hanging">ideal</text>
+<path d="M62.0,615.4 L149.0,606.5 L236.0,590.5 L323.0,557.0 L410.0,506.0" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="62.0" cy="615.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="149.0" cy="606.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="236.0" cy="590.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="323.0" cy="557.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="410.0" cy="506.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<path d="M62.0,604.3 L149.0,590.3 L236.0,566.9 L323.0,519.4 L410.0,416.1" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round"/>
+<rect x="57.5" y="599.8" width="9" height="9" rx="1.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<rect x="144.5" y="585.8" width="9" height="9" rx="1.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<rect x="231.5" y="562.4" width="9" height="9" rx="1.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<rect x="318.5" y="514.9" width="9" height="9" rx="1.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<rect x="405.5" y="411.6" width="9" height="9" rx="1.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="420.0" y="416.1" font-size="12" fill="#191919" text-anchor="start" font-weight="normal" dominant-baseline="middle">MPI</text>
+<text x="420.0" y="506.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal" dominant-baseline="middle">OpenMP</text>
+<text x="532.0" y="398.0" font-size="14" fill="#191919" text-anchor="start" font-weight="600" dominant-baseline="auto">N = 2048</text>
+<line x1="532" y1="632.0" x2="880" y2="632.0" stroke="#b3b3b3" stroke-width="1"/>
+<text x="524.0" y="632.0" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal" dominant-baseline="middle">0</text>
+<line x1="532" y1="577.0" x2="880" y2="577.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="524.0" y="577.0" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal" dominant-baseline="middle">2</text>
+<line x1="532" y1="522.0" x2="880" y2="522.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="524.0" y="522.0" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal" dominant-baseline="middle">4</text>
+<line x1="532" y1="467.0" x2="880" y2="467.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="524.0" y="467.0" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal" dominant-baseline="middle">6</text>
+<line x1="532" y1="412.0" x2="880" y2="412.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="524.0" y="412.0" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal" dominant-baseline="middle">8</text>
+<line x1="532.0" y1="632" x2="532.0" y2="636" stroke="#b3b3b3"/>
+<text x="532.0" y="650.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal" dominant-baseline="auto">1</text>
+<line x1="619.0" y1="632" x2="619.0" y2="636" stroke="#b3b3b3"/>
+<text x="619.0" y="650.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal" dominant-baseline="auto">2</text>
+<line x1="706.0" y1="632" x2="706.0" y2="636" stroke="#b3b3b3"/>
+<text x="706.0" y="650.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal" dominant-baseline="auto">4</text>
+<line x1="793.0" y1="632" x2="793.0" y2="636" stroke="#b3b3b3"/>
+<text x="793.0" y="650.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal" dominant-baseline="auto">8</text>
+<line x1="880.0" y1="632" x2="880.0" y2="636" stroke="#b3b3b3"/>
+<text x="880.0" y="650.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal" dominant-baseline="auto">16</text>
+<text x="706.0" y="667.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal" dominant-baseline="auto">p (threads / processes)</text>
+<text transform="translate(492,522.0) rotate(-90)" font-size="11.5" fill="#666666" text-anchor="middle">speedup</text>
+<path d="M532.0,604.5 L619.0,577.0 L706.0,522.0 L793.0,412.0" fill="none" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="2 4"/>
+<text x="801.0" y="414.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" dominant-baseline="hanging">ideal</text>
+<path d="M532.0,612.5 L619.0,598.4 L706.0,577.4 L793.0,542.0 L880.0,497.4" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="532.0" cy="612.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="619.0" cy="598.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="706.0" cy="577.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="793.0" cy="542.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="880.0" cy="497.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<path d="M532.0,603.0 L619.0,583.6 L706.0,554.0 L793.0,488.2 L880.0,461.2" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round"/>
+<rect x="527.5" y="598.5" width="9" height="9" rx="1.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<rect x="614.5" y="579.1" width="9" height="9" rx="1.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<rect x="701.5" y="549.5" width="9" height="9" rx="1.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<rect x="788.5" y="483.7" width="9" height="9" rx="1.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<rect x="875.5" y="456.7" width="9" height="9" rx="1.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="890.0" y="461.2" font-size="12" fill="#191919" text-anchor="start" font-weight="normal" dominant-baseline="middle">MPI</text>
+<text x="890.0" y="497.4" font-size="12" fill="#191919" text-anchor="start" font-weight="normal" dominant-baseline="middle">OpenMP</text>
+</svg>
