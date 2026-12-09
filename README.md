@@ -90,7 +90,7 @@ powershell -ExecutionPolicy Bypass -File .\bench.ps1 -Mode mpi -Exe .\heat-mpi\x
 | `results_<mode>_summary.csv` | bench.ps1 直接输出：平均 / 最小时间、speedup、efficiency、iterations、residual。**这里的 speedup / efficiency 不要用**（见下面） |
 | `results_<mode>_raw.csv` | 每一次的原始时间 |
 | `images/heat_N<N>.png` | 温度图（报告的 Visual Output） |
-| `speedup_vs_seq.csv` | **报告表格用这个**：3 次 run 的 median 时间，speedup / efficiency 都是对 sequential 算的 |
+| `speedup_vs_seq.csv` | **报告表格用这个**：3 次 run 的 median 时间，speedup / efficiency 都是对 sequential 算的；`gflops_*` 栏是 GFLOP/s（每格 7 flops） |
 | `charts/fig1_time` | 执行时间 vs p，每个 N 一格，虚线是 sequential 时间 |
 | `charts/fig2_speedup` | Speedup（T_seq / T_p）vs p，点线是 ideal |
 | `charts/fig3_efficiency` | Efficiency（speedup / p）vs p |
@@ -108,6 +108,10 @@ powershell -ExecutionPolicy Bypass -File .\bench.ps1 -Mode mpi -Exe .\heat-mpi\x
   `results_omp_summary.csv` / `results_mpi_summary.csv` 里的 speedup 有两个问题，**不要放进报告**：
   1. 分母是 OpenMP / MPI 自己 p=1 的时间，不是 sequential。OpenMP p=1 比 sequential 慢很多（N=2048 median：77.5 s vs 54.9 s），所以 OpenMP 的 speedup 会被夸大。
   2. 用的是平均值，一次很慢的异常 run 就会把平均拉高（例如 OpenMP N=256 p=1 三次是 1.1 / 1.1 / 4.5 s）。median 不受这种单次异常影响。
+- **GFLOP/s 用每格每次迭代 7 flops**：GFLOP/s = 7 × N² × iterations / (time × 10⁹)。
+  `relax_jacobi()` 的 loop 里：`0.25 * (left + right + top + bottom)` = 3 加 + 1 乘，`utmp - u` = 1 减，`sum += diff * diff` = 1 乘 + 1 加，一共 7。
+  原程序印出来的 MFlop/s 是用 11 算的（原作者没有说明 11 怎么来），所以 log 里的 MFlop/s 不要放进报告。
+  N=2048：sequential 2.67、OpenMP 16 threads 13.08、MPI 16 processes 16.61 GFLOP/s。
 - **N=2048 的最好结果**：OpenMP 16 threads **4.89×**，MPI 16 processes **6.21×**（对 sequential，median）。
 - **正确性**：同一个 N，seq / omp / mpi 在所有 p 下的 iterations、residual 都一样，输出的图片也**逐 byte 相同**。
 - `residual` 是每次迭代所有格子变化量的**平方和**，程序在 residual < 0.00005 或达到 MaxIter 时停止；这些 N 都跑满 5000 iterations。

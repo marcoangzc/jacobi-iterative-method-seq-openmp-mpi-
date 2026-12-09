@@ -8,7 +8,8 @@ Writes into results\\charts\\:
   fig2_speedup.svg/.png     speedup = T_seq / T_p, one panel per N, with the ideal line
   fig3_efficiency.svg/.png  efficiency = speedup / p, one panel per N
   fig4_seq_time.svg/.png    sequential time vs N
-and results\\speedup_vs_seq.csv (the numbers behind fig 2 and 3, for a table in the report).
+and results\\speedup_vs_seq.csv (the numbers behind fig 2 and 3, plus GFLOP/s with 7 flops per point,
+for a table in the report).
 
 Only the Python standard library is used. PNGs are rendered with Microsoft Edge (headless);
 if Edge is not found, only the SVGs are written (Word can insert SVG directly).
@@ -39,11 +40,31 @@ def load(mode):
     return {k: statistics.median(v) for k, v in runs.items()}
 
 
+def load_iters():
+    """iteration count per N, from the sequential runs (all versions run the same number)"""
+    with open(os.path.join(RES, "results_seq_raw.csv"), encoding="utf-8-sig") as f:
+        return {int(r["N"]): int(r["iterations"]) for r in csv.DictReader(f)}
+
+
 SEQ, OMP, MPI = load("seq"), load("omp"), load("mpi")
+ITERS = load_iters()
 DATA = {"omp": OMP, "mpi": MPI}
 SIZES = sorted({n for n, _ in SEQ})
 PROCS = sorted({p for _, p in list(OMP) + list(MPI)})
 TSEQ = {n: SEQ[(n, 1)] for n in SIZES}
+
+
+# Floating-point operations per grid point per Jacobi iteration, counted in relax_jacobi():
+#   utmp = 0.25 * (left + right + top + bottom)  -> 3 additions + 1 multiplication = 4
+#   diff = utmp - u                              -> 1 subtraction               = 1
+#   sum += diff * diff                           -> 1 multiplication + 1 addition = 2
+# The original program prints MFlop/s with 11 per point; we use the counted value, 7.
+FLOP_PER_POINT = 7
+
+
+def gflops(n, t):
+    """GFLOP/s = FLOP_PER_POINT * N^2 * iterations / (time * 1e9)"""
+    return FLOP_PER_POINT * n * n * ITERS[n] / t / 1e9
 
 
 def speedup(mode, n, p):
@@ -259,13 +280,18 @@ def main():
     tpath = os.path.join(RES, "speedup_vs_seq.csv")
     with open(tpath, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["N", "p", "T_seq_median_s", "T_omp_median_s", "speedup_omp", "efficiency_omp", "T_mpi_median_s", "speedup_mpi", "efficiency_mpi"])
+        w.writerow(["N", "p", "T_seq_median_s", "T_omp_median_s", "speedup_omp", "efficiency_omp", "T_mpi_median_s", "speedup_mpi", "efficiency_mpi",
+                    "gflops_seq", "gflops_omp", "gflops_mpi"])
         for n in SIZES:
             for p in PROCS:
                 row = [n, p, f"{TSEQ[n]:.4f}"]
                 for m in ("omp", "mpi"):
                     t = DATA[m].get((n, p))
                     row += [f"{t:.4f}", f"{TSEQ[n]/t:.2f}", f"{TSEQ[n]/t/p:.2f}"] if t else ["", "", ""]
+                row.append(f"{gflops(n, TSEQ[n]):.2f}")
+                for m in ("omp", "mpi"):
+                    t = DATA[m].get((n, p))
+                    row.append(f"{gflops(n, t):.2f}" if t else "")
                 w.writerow(row)
     print("wrote", os.path.relpath(tpath, ROOT))
 
