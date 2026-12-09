@@ -15,6 +15,7 @@ cpds-heat-vs/
 ├── bench.ps1            跑全部 N 和 p，结果写进 results\
 ├── results/             我们这台机器跑出来的结果和图表（见下面）
 ├── tools/make_charts.py 从 results 的 CSV 画报告用的图
+├── tools/init_image.c   输出计算开始前的初始温度图（报告 Data Collection 用）
 ├── CHANGES.md           改了什么（报告里可以引用）
 └── LICENSE
 ```
@@ -90,6 +91,7 @@ powershell -ExecutionPolicy Bypass -File .\bench.ps1 -Mode mpi -Exe .\heat-mpi\x
 | `results_<mode>_summary.csv` | bench.ps1 直接输出：平均 / 最小时间、speedup、efficiency、iterations、residual。**这里的 speedup / efficiency 不要用**（见下面） |
 | `results_<mode>_raw.csv` | 每一次的原始时间 |
 | `images/heat_N<N>.png` | 温度图（报告的 Visual Output） |
+| `images/heat_initial_N1024.png` | 计算开始前的初始温度（1024 × 1024，0 次迭代），由 `tools/init_image.c` 产生，边界加粗成 18 px 方便看 |
 | `speedup_vs_seq.csv` | **报告表格用这个**：3 次 run 的 median 时间，speedup / efficiency 都是对 sequential 算的 |
 | `charts/fig1_time` | 执行时间 vs p，每个 N 一格，虚线是 sequential 时间 |
 | `charts/fig2_speedup` | Speedup（T_seq / T_p）vs p，点线是 ideal |
@@ -99,6 +101,8 @@ powershell -ExecutionPolicy Bypass -File .\bench.ps1 -Mode mpi -Exe .\heat-mpi\x
 
 每张图都有 `.png`（直接贴进 Word）和 `.svg`（向量图，Word 也能插入，放大不会糊）。
 重跑 bench 之后更新图表：`python tools\make_charts.py`（只用 Python 标准库；PNG 用 Edge 生成）。
+
+初始温度图：`tools/init_image.c` 直接用 `seq/misc.c` 原本的 `read_input()`、`initialize()`、`write_image()`，**不跑任何迭代**。它不经过 `coarsen()`（原本的 `coarsen()` 会漏掉最后一行和最后一列），第三个参数可以把 1 pixel 的边界加粗显示。编译和使用方法写在文件开头的注释里。
 
 `runs_<mode>\` 里的 `.ppm` 原图很大（每个 N=2048 约 39 MB），没有放进 zip，重跑 bench 就会生成。
 
